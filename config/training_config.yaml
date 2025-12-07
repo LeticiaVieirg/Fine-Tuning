@@ -1,0 +1,36 @@
+# config/training_config.yaml
+model:
+  base_model: "neuralmind/bert-base-portuguese-cased"
+  model_name: "bertimbau-tutoria-fisica"
+  num_labels: 8
+  max_length: 256
+  
+training:
+  batch_size: 8  # Reduzido para evitar memory overflow
+  gradient_accumulation_steps: 2
+  num_epochs: 5
+  learning_rate: 3e-4
+  warmup_steps: 50
+  weight_decay: 0.01
+  save_steps: 100
+  logging_steps: 10
+  
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  
+paths:
+  data_dir: "./data/processed"
+  model_dir: "./models/fine-tuned"
+  logs_dir: "./logs"
+  
+classes:
+  - "conceitual"
+  - "calculo_termodinamico"
+  - "aplicacao_pratica"
+  - "diferenca_conceitos"
+  - "definicao"
+  - "interpretacao_grafico"
+  - "experimental"
+  - "conexao_interdisciplinar"
